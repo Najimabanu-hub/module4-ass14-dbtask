@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Assignment 13 Posts API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Posts",
+      "request": { "method": "GET", "url": "{{baseUrl}}/getPosts" }
+    },
+    {
+      "name": "Add Post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{
+  \"title\": \"My first post\",
+  \"content\": \"This is content\" 
+}" },
+        "url": "{{baseUrl}}/addPosts"
+      }
+    },
+    {
+      "name": "Delete Post",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/delPosts/:id" }
+    },
+    {
+      "name": "Update Post",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{
+  \"title\": \"Updated title\" 
+}" },
+        "url": "{{baseUrl}}/post/:id"
+      }
+    }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }]
+}
